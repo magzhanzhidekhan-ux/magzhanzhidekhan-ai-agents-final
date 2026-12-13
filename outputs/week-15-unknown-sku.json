@@ -1,0 +1,148 @@
+{
+  "request": "Reorder SKU-9999.",
+  "approve_mode": "ask",
+  "answer": "SKU-9999 is not recognized in inventory, so nothing was reordered. Please confirm the SKU or provide the correct product identifier.",
+  "stop_reason": "completed",
+  "error": null,
+  "steps": 2,
+  "tool_calls": 1,
+  "replans": 1,
+  "tokens": 2174,
+  "plan_history": [
+    [
+      "Check SKU-9999’s current stock level.",
+      "Review recent sales and demand trends for SKU-9999.",
+      "Read any supplier notes or constraints.",
+      "Calculate a recommended reorder quantity.",
+      "Prepare a restock draft for your approval; do not submit the order without approval."
+    ],
+    [
+      "Report that SKU-9999 is not recognized in inventory.",
+      "Skip sales, supplier, and restock calculations because the SKU cannot be verified.",
+      "Ask the user to confirm the SKU or provide the correct product identifier."
+    ]
+  ],
+  "checked": {
+    "SKU-9999": {
+      "stock": {
+        "error": "unknown_sku"
+      }
+    }
+  },
+  "failed": [
+    {
+      "tool": "check_stock",
+      "args": {
+        "sku": "SKU-9999"
+      },
+      "error": "unknown_sku",
+      "message": "No product with SKU SKU-9999",
+      "attempts": 1
+    }
+  ],
+  "drafts": [],
+  "trace": [
+    {
+      "step": 1,
+      "tool": "check_stock",
+      "args": {
+        "sku": "SKU-9999"
+      },
+      "result": {
+        "error": "unknown_sku",
+        "message": "No product with SKU SKU-9999"
+      }
+    }
+  ],
+  "events": [
+    {
+      "event": "plan",
+      "steps": [
+        "Check SKU-9999’s current stock level.",
+        "Review recent sales and demand trends for SKU-9999.",
+        "Read any supplier notes or constraints.",
+        "Calculate a recommended reorder quantity.",
+        "Prepare a restock draft for your approval; do not submit the order without approval."
+      ]
+    },
+    {
+      "event": "model_turn",
+      "step": 1,
+      "tool_requests": [
+        {
+          "tool": "check_stock",
+          "args": {
+            "sku": "SKU-9999"
+          }
+        }
+      ],
+      "tokens_total": 1010
+    },
+    {
+      "event": "tool",
+      "step": 1,
+      "tool": "check_stock",
+      "args": {
+        "sku": "SKU-9999"
+      },
+      "args_valid": true,
+      "ok": false,
+      "error": "unknown_sku",
+      "attempts": 1,
+      "state_change": {
+        "failed": "unknown_sku"
+      },
+      "untrusted_content": false,
+      "result": "{\"error\": \"unknown_sku\", \"message\": \"No product with SKU SKU-9999\"}"
+    },
+    {
+      "event": "replan",
+      "revision": 1,
+      "steps": [
+        "Report that SKU-9999 is not recognized in inventory.",
+        "Skip sales, supplier, and restock calculations because the SKU cannot be verified.",
+        "Ask the user to confirm the SKU or provide the correct product identifier."
+      ]
+    },
+    {
+      "event": "model_turn",
+      "step": 2,
+      "tool_requests": [],
+      "tokens_total": 2174
+    },
+    {
+      "event": "stop",
+      "reason": "completed",
+      "steps": 2,
+      "tool_calls": 1,
+      "replans": 1,
+      "tokens": 2174
+    }
+  ],
+  "nodes": [
+    "plan",
+    "agent",
+    "tools",
+    "replan",
+    "agent",
+    "finish"
+  ],
+  "verification": {
+    "status": "success",
+    "checks": [
+      {
+        "name": "answer_skus_in_trace",
+        "ok": true,
+        "detail": "all SKUs come from tools"
+      },
+      {
+        "name": "answer_draft_ids_exist",
+        "ok": true,
+        "detail": "ok"
+      }
+    ],
+    "unresolved_failures": [
+      "check_stock:unknown_sku"
+    ]
+  }
+}

@@ -42,4 +42,4 @@ def test_write_tool_needs_approval(tmp_path):
 def test_model_cannot_pass_path_or_approval_flag():
     props = {t.name: set(t.args) for t in build_tools()}
     assert props["create_restock_draft"] == {"items"}
-    assert len(props) == 5
+    assert len(props) == 6

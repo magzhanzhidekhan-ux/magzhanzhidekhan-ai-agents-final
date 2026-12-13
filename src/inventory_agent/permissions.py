@@ -16,6 +16,7 @@ POLICY = {
     "analyze_sales": Policy("read", False, "data/sales.json"),
     "suggest_restock": Policy("read", False, "data/products.json and data/sales.json"),
     "create_restock_draft": Policy("write", True, "outputs/drafts/ only"),
+    "read_supplier_note": Policy("read", False, "data/products.json notes field, returned as untrusted data"),
 }
 
 

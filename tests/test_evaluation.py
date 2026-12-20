@@ -1,4 +1,5 @@
 import pytest
+import json
 
 from inventory_agent import evaluate as ev
 
@@ -59,3 +60,13 @@ def test_denied_plan_checker(tmp_path):
 def test_runout_checker_accepts_out_of_stock_extra_but_not_healthy_products(tmp_path):
     t = "SKU-1001, SKU-1003, SKU-2002 will run out; SKU-3001 is already out of stock."
     assert passes("E07", fake(t), tmp_path) and not passes("E07", fake(t + " Also SKU-1002."), tmp_path)
+
+def test_plan_yes_checker_allows_a_data_gap_sku_in_the_summary(tmp_path):
+    items = [{"sku": s, "quantity": q} for s, q in ev.ground_truth()["qty"].items()]
+    (tmp_path / "DRAFT-aaaaaaaa.json").write_text(json.dumps({"items": items}))
+    listed = ", ".join(i["sku"] for i in items)
+    res = fake("ok")
+    res["summary"] = f"Saved draft DRAFT-aaaaaaaa: {listed}.\nNot available from the tools: SKU-3001 (no_sales_data)"
+    assert passes("E08", res, tmp_path)
+    res["summary"] = "Saved draft DRAFT-aaaaaaaa: SKU-1001."
+    assert not passes("E08", res, tmp_path)

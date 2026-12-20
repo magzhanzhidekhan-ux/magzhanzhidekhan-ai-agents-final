@@ -1,0 +1,15 @@
+{
+  "draft_id": "DRAFT-1fe71582",
+  "status": "draft",
+  "note": "Local draft only. Nothing was ordered.",
+  "items": [
+    {
+      "sku": "SKU-3002",
+      "name": "Phone Stand",
+      "quantity": 10,
+      "unit_cost": 5.0,
+      "cost": 50.0
+    }
+  ],
+  "total_cost": 50.0
+}

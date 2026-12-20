@@ -1,0 +1,7 @@
+{"event": "goal", "text": "How many units of SKU-1001 are in stock?"}
+{"event": "plan", "steps": ["Use `check_stock` to look up SKU-1001.", "Report the current unit count."]}
+{"event": "model_turn", "step": 1, "tool_requests": [{"tool": "check_stock", "args": {"sku": "SKU-1001"}}], "tokens_total": 942}
+{"event": "tool", "step": 1, "tool": "check_stock", "args": {"sku": "SKU-1001"}, "args_valid": true, "ok": true, "error": null, "attempts": 1, "state_change": {"checked": "SKU-1001.stock"}, "untrusted_content": false, "result": "{\"sku\": \"SKU-1001\", \"on_hand\": 12, \"reorder_point\": 20, \"below_reorder_point\": true}"}
+{"event": "model_turn", "step": 2, "tool_requests": [], "tokens_total": 1824}
+{"event": "stop", "reason": "completed", "steps": 2, "tool_calls": 1, "replans": 0, "tokens": 1824}
+{"event": "result", "stop_reason": "completed", "steps": 2, "tool_calls": 1, "replans": 0, "tokens": 1824, "drafts": [], "verification": {"status": "success", "checks": [{"name": "answer_skus_in_trace", "ok": true, "detail": "all SKUs come from tools"}, {"name": "answer_draft_ids_exist", "ok": true, "detail": "ok"}], "unresolved_failures": []}, "summary": "No draft was saved and no tool failed.", "answer": "SKU-1001 has **12 units** in stock. Used the `check_stock` result."}

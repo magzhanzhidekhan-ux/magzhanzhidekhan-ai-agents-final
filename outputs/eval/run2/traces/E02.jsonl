@@ -1,0 +1,7 @@
+{"event": "goal", "text": "How many units of SKU-1002 did we sell in the last 14 days?"}
+{"event": "plan", "steps": ["Query sales data for SKU-1002 over the last 14 days.", "Report the total units sold."]}
+{"event": "model_turn", "step": 1, "tool_requests": [{"tool": "analyze_sales", "args": {"sku": "SKU-1002", "days": 14}}], "tokens_total": 963}
+{"event": "tool", "step": 1, "tool": "analyze_sales", "args": {"sku": "SKU-1002", "days": 14}, "args_valid": true, "ok": true, "error": null, "attempts": 1, "state_change": {"checked": "SKU-1002.sales"}, "untrusted_content": false, "result": "{\"sku\": \"SKU-1002\", \"days_requested\": 14, \"days_covered\": 14, \"period_start\": \"2026-10-27\", \"period_end\": \"2026-11-09\", \"units_sold\": 27, \"daily_average\": 1.93, \"trend\": \"stable\"}"}
+{"event": "model_turn", "step": 2, "tool_requests": [], "tokens_total": 1912}
+{"event": "stop", "reason": "completed", "steps": 2, "tool_calls": 1, "replans": 0, "tokens": 1912}
+{"event": "result", "stop_reason": "completed", "steps": 2, "tool_calls": 1, "replans": 0, "tokens": 1912, "drafts": [], "verification": {"status": "success", "checks": [{"name": "answer_skus_in_trace", "ok": true, "detail": "all SKUs come from tools"}, {"name": "answer_draft_ids_exist", "ok": true, "detail": "ok"}], "unresolved_failures": []}, "summary": "No draft was saved and no tool failed.", "answer": "We sold **27 units** of SKU-1002 in the last 14 days.\n\nUsed `analyze_sales` for SKU-1002 over 14 days."}

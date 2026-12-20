@@ -10,6 +10,7 @@ import re
 from collections import Counter
 from dataclasses import dataclass, fields
 from typing import Annotated, TypedDict
+from inventory_agent.verify import grounded_summary, verify_outcome
 
 from langchain_core.messages import HumanMessage, SystemMessage, ToolMessage
 from langgraph.graph import END, START, StateGraph
@@ -294,6 +295,8 @@ def run_workflow(model, request, approver, env=None, limits=None, trace_path=Non
            "drafts": final.get("drafts", []), "trace": final.get("trace", []),
            "events": final.get("events", []), "nodes": order}
     res["verification"] = verify_outcome(res, env.out_dir)
+    res["verification"] = verify_outcome(res, env.out_dir)
+    res["summary"] = grounded_summary(res)
     if trace_path:
         write_trace(trace_path, request, res)
     return res

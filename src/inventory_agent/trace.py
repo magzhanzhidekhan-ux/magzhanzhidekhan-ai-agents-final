@@ -23,7 +23,7 @@ def write_trace(path, request, res):
     path.parent.mkdir(parents=True, exist_ok=True)
     final = {"event": "result", "stop_reason": res.get("stop_reason"), "steps": res.get("steps"),
              "tool_calls": res.get("tool_calls"), "replans": res.get("replans"), "tokens": res.get("tokens"),
-             "drafts": res.get("drafts"), "verification": res.get("verification"),
+             "drafts": res.get("drafts"), "verification": res.get("verification"), "summary": res.get("summary"),
              "answer": (res.get("answer") or "")[:500] or None}
     lines = [{"event": "goal", "text": request}] + list(res.get("events", [])) + [final]
     with path.open("w", encoding="utf-8") as f:
